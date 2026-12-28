@@ -1,0 +1,6 @@
+rustmaestro preview <multiline-plan>
+rustmaestro run <multiline-plan>
+
+Example plan (one block per line)
+app TextEdit
+wait 800

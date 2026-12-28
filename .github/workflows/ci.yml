@@ -1,0 +1,22 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --locked
+      - if: runner.os == 'macOS'
+        run: |
+          bash build.sh
+          ditto -c -k --keepParent dist/RustMaestro.app RustMaestro.zip
+      - if: runner.os == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: RustMaestro-macOS
+          path: RustMaestro.zip
